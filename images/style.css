@@ -1,0 +1,135 @@
+/* 1. ROOT VARIABLES:
+   This is the most important part. We are "overriding" 
+   Bootstrap's default blue color with a nice orange 
+   from your logo.
+*/
+:root {
+  --bs-primary: #F39C12; /* A vibrant orange */
+  --bs-primary-rgb: 243, 156, 18;
+  --bs-dark: #2c3e50;    /* A slightly softer, more modern dark */
+  --bs-dark-rgb: 44, 62, 80;
+}
+
+/* 2. BODY & GLOBAL STYLES:
+   Set the background color and apply our new font.
+*/
+body {
+  /* This is your new dark background */
+  background-color: #100d2b; 
+  font-family: 'Inter', sans-serif;
+  
+  /* FIX #1: Make all default text light-colored 
+    so it's visible on the dark background.
+  */
+  color: #f8f9fa;
+}
+
+/* 3. TYPOGRAPHY:
+   Make headings stand out with our new color.
+*/
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700; /* Use the bold version of our font */
+  /* This will inherit the light color from the body */
+}
+
+/* Make page titles like "Our Menu" use the brand color */
+.container h1.text-center {
+  color: var(--bs-primary);
+  margin-bottom: 2rem !important; /* Add more space below title */
+}
+
+/* 4. NAVBAR STYLING:
+   (This is already dark, so it's perfect)
+*/
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--bs-primary) !important; /* Use our orange color */
+}
+
+.navbar-dark .navbar-nav .nav-link.active {
+  color: var(--bs-primary); /* Use orange for the active link */
+  font-weight: 700;
+}
+
+/* 5. CARD STYLING:
+   Add shadows and borders to make cards "pop".
+*/
+.card {
+  border: none; /* Remove the default border */
+  border-radius: 10px; /* Softer rounded corners */
+  transition: all 0.3s ease;
+  
+  /* FIX #2: Change card background from white 
+    to a lighter dark purple.
+  */
+  background-color: #1c193c; /* e.g., A slightly lighter purple */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Shadow for dark mode */
+}
+
+/* FIX #3: Fixes the contact page list, 
+  so it matches the card's new dark background.
+*/
+.list-group-item {
+    background-color: transparent; /* Makes it use the card's color */
+    border-color: rgba(255, 255, 255, 0.1); /* Adds a subtle border */
+}
+
+
+.card:hover {
+  transform: translateY(-5px); /* Lift the card slightly on hover */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  /* This will inherit the card's background color */
+  background-color: inherit;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 6. BUTTON STYLING:
+   (This is fine, your orange buttons will pop!)
+*/
+.btn {
+  border-radius: 30px; /* "Pill" shaped buttons */
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px); /* Lift button on hover */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* 7. FOOTER STYLING:
+   (This is already dark, so it's perfect)
+*/
+footer .btn:hover {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: var(--bs-dark);
+}
+
+/* 8. CAROUSEL STYLING:
+   Set a consistent height for the carousels.
+*/
+#hotelCarousel .carousel-item {
+  height: 500px;
+}
+#hotelCarousel .carousel-item img {
+  height: 100%;
+  object-fit: cover;
+}
+#hotelCarousel .carousel-item img[src*="logo.png"] {
+  object-fit: contain;
+  background-color: #000;
+}
+
+#menuCarousel .carousel-item img {
+  max-height: 800px;
+  object-fit: contain;
+}
